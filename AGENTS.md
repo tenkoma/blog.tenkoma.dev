@@ -50,5 +50,6 @@ Pre-commit hooks（husky + lint-staged）が `*.{js,ts,mjs,json,mdx,css}` に ox
 
 ### デプロイ
 
-- Cloudflare Workers（`wrangler.toml`）、アセットは `./dist`
+- Cloudflare Workers に Cloudflare CLI（`cf`）でデプロイ。設定は `cloudflare.config.ts`、アセットは `./dist`
+- `npm run deploy`（ビルド → `cf deploy ./dist`）。事前に `npx cf auth login` が必要
 - GitHub Actions（`.github/workflows/lint.yml`）で push 時に format:check + lint を実行
