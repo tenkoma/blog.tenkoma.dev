@@ -14,7 +14,8 @@
     "lint": "oxlint",
     "test:security": "node --test tests/http-cache-semantics.test.mjs",
     "postinstall": "patch-package --error-on-fail",
-    "prepare": "husky"
+    "prepare": "husky",
+    "deploy": "npm run build && cf deploy ./dist"
   },
   "dependencies": {
     "@astro-community/astro-embed-utils": "^0.2.0",
@@ -43,13 +44,15 @@
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.2",
     "@tailwindcss/typography": "^0.5.20",
+    "cf": "^1.0.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
     "pagefind": "^1.6.0",
     "patch-package": "^8.0.1",
-    "vite-plugin-pagefind": "^1.1.2"
+    "vite-plugin-pagefind": "^1.1.2",
+    "wrangler": "^4.172.1"
   },
   "overrides": {
     "@tailwindcss/typography": {
