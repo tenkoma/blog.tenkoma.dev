@@ -10,13 +10,7 @@ export interface Props extends astroHTML.JSX.HTMLAttributes {
   playlabel?: string;
 }
 
-const {
-  id,
-  poster,
-  posterQuality = "default",
-  title,
-  ...attrs
-} = Astro.props as Props;
+const { id, poster, posterQuality = "default", title, ...attrs } = Astro.props as Props;
 
 const idRegExp = /^[A-Za-z0-9-_]+$/;
 
@@ -33,8 +27,7 @@ const posterFile =
     default: "hqdefault",
     low: "default",
   }[posterQuality] || "hqdefault";
-const posterURL =
-  poster || `https://i.ytimg.com/vi/${videoid}/${posterFile}.jpg`;
+const posterURL = poster || `https://i.ytimg.com/vi/${videoid}/${posterFile}.jpg`;
 const href = `https://youtube.com/watch?v=${videoid}`;
 ---
 

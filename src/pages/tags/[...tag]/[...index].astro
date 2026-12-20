@@ -10,9 +10,7 @@ export async function getStaticPaths() {
 
   // get number of posts for each tag
   posts.forEach((post: any) => {
-    post.data.tags?.forEach((tag: string) =>
-      tags.set(tag, (tags.get(tag) || 0) + 1)
-    );
+    post.data.tags?.forEach((tag: string) => tags.set(tag, (tags.get(tag) || 0) + 1));
   });
 
   const paths: {
@@ -47,17 +45,16 @@ const posts = (await getBlogPosts())
   .splice((index - 1) * POSTS_PER_PAGE, POSTS_PER_PAGE);
 
 const total = Math.ceil(
-  (await getBlogPosts()).filter((post: any) => post.data.tags?.includes(tag))
-    .length / POSTS_PER_PAGE
+  (await getBlogPosts()).filter((post: any) => post.data.tags?.includes(tag)).length /
+    POSTS_PER_PAGE,
 );
 ---
 
 <PostList {posts} totalPages={total} currentPage={index ?? 1} {tag}>
   <h1 class="inline-flex gap-4 flex-col sm:flex-row sm:items-center">
-    Posts tagged with <div>
-      <p
-        class="not-prose bold text-xl rounded-full inline-block bg-base-200 px-4 py-1.5 text-base-800 dark:bg-base-800 dark:text-base-300 border border-base-300 dark:border-base-700"
-      >
+    Posts tagged with{" "}
+    <div>
+      <p class="not-prose bold text-xl rounded-full inline-block bg-base-200 px-4 py-1.5 text-base-800 dark:bg-base-800 dark:text-base-300 border border-base-300 dark:border-base-700">
         {tag}
       </p>
     </div>

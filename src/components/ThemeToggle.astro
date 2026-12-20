@@ -99,8 +99,6 @@ const { class: className, ...props } = Astro.props;
       .addEventListener("change", (e) => e.matches && toggleTheme());
 
     // Add click event to toggle button
-    document
-      .querySelector("button[data-theme-toggle]")
-      ?.addEventListener("click", toggleTheme);
+    document.querySelector("button[data-theme-toggle]")?.addEventListener("click", toggleTheme);
   })();
 </script>
