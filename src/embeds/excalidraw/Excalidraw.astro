@@ -1,5 +1,8 @@
 ---
-import { load } from "cheerio";
+import { selectAll } from "css-select";
+import render from "dom-serializer";
+import type { AnyNode, Element } from "domhandler";
+import { parseDocument } from "htmlparser2";
 
 interface Props {
   href: string;
@@ -34,39 +37,50 @@ if ((src || href).startsWith("<svg")) {
   }
 }
 
-// Function to modify the SVG using cheerio
+// Function to modify the SVG using htmlparser2 + css-select
 function modifySvg(svgString: string): string {
-  const $ = load(svgString, { xmlMode: true });
-
-  const svg = $("svg");
-  svg.attr("width", "100%");
-  svg.attr("height", "100%");
-  svg.addClass("w-full h-auto");
-
-  $("text").each((_, el) => {
-    $(el).removeAttr("fill");
-    $(el).addClass("fill-skin-base");
-  });
-
-  $("rect").each((_, el) => {
-    $(el).removeAttr("fill");
-    $(el).addClass("fill-skin-soft");
-  });
-
-  $("path").each((_, el) => {
-    $(el).removeAttr("stroke");
-    $(el).addClass("stroke-skin-accent");
-    if ($(el).attr("fill") !== "none") {
-      $(el).addClass("fill-skin-soft");
-      $(el).removeAttr("fill");
+  const doc = parseDocument(svgString, { xmlMode: true });
+  const select = (selector: string) =>
+    selectAll<AnyNode, Element>(selector, doc, { xmlMode: true });
+  const addClass = (el: Element, className: string) => {
+    const current = el.attribs.class?.trim();
+    const classes = current ? current.split(/\s+/) : [];
+    for (const name of className.split(/\s+/)) {
+      if (!classes.includes(name)) classes.push(name);
     }
-  });
+    el.attribs.class = classes.join(" ");
+  };
 
-  $("g").each((_, el) => {
-    $(el).addClass("excalidraw-element");
-  });
+  for (const svg of select("svg")) {
+    svg.attribs.width = "100%";
+    svg.attribs.height = "100%";
+    addClass(svg, "w-full h-auto");
+  }
 
-  return $.html();
+  for (const el of select("text")) {
+    delete el.attribs.fill;
+    addClass(el, "fill-skin-base");
+  }
+
+  for (const el of select("rect")) {
+    delete el.attribs.fill;
+    addClass(el, "fill-skin-soft");
+  }
+
+  for (const el of select("path")) {
+    delete el.attribs.stroke;
+    addClass(el, "stroke-skin-accent");
+    if (el.attribs.fill !== "none") {
+      addClass(el, "fill-skin-soft");
+      delete el.attribs.fill;
+    }
+  }
+
+  for (const el of select("g")) {
+    addClass(el, "excalidraw-element");
+  }
+
+  return render(doc, { xmlMode: true });
 }
 
 let modifiedSvg = "";
