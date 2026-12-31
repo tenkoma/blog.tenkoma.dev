@@ -70,7 +70,7 @@
     }
   },
   "lint-staged": {
-    "*.{js,ts,mjs,mdx,css}": "oxfmt --write",
+    "*.{js,ts,mjs,mdx,css,svelte}": "oxfmt --write",
     "!(*-lock).json": "oxfmt --write"
   }
 }
