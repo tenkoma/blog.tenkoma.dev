@@ -39,10 +39,7 @@
 
       let excerpt = result.excerpt;
       // replace <mark> tags with <span class="bg-pink-600/10">
-      excerpt = excerpt.replaceAll(
-        "<mark>",
-        '<span class="bg-accent-500/20 rounded-md p-0.5">'
-      );
+      excerpt = excerpt.replaceAll("<mark>", '<span class="bg-accent-500/20 rounded-md p-0.5">');
       excerpt = excerpt.replaceAll("</mark>", "</span>");
 
       newResults[i] = {
@@ -68,9 +65,7 @@
   async function setupSearch() {
     try {
       // @ts-ignore
-      pagefind = await import(/* @vite-ignore */
-        BASE + "/pagefind/pagefind.js"
-      );
+      pagefind = await import(/* @vite-ignore */ BASE + "/pagefind/pagefind.js");
     } catch (error) {
       console.error("Pagefind module not found, will retry after build");
     }
@@ -115,12 +110,7 @@
 />
 
 {#if $showSearch}
-  <div
-    class="relative z-50"
-    role="dialog"
-    aria-modal="true"
-    transition:fade={{ duration: 100 }}
-  >
+  <div class="relative z-50" role="dialog" aria-modal="true" transition:fade={{ duration: 100 }}>
     <div class="fixed inset-0 z-10 w-screen overflow-y-auto p-4 pt-20 md:p-20">
       <button
         on:click={() => ($showSearch = false)}
@@ -141,10 +131,7 @@
                 }
 
                 // navigate to current selection
-                if (
-                  currentSelection >= 0 &&
-                  currentSelection < results.length
-                ) {
+                if (currentSelection >= 0 && currentSelection < results.length) {
                   window.location.href = results[currentSelection].href;
                 } else {
                   $showSearch = false;
@@ -180,7 +167,7 @@
           >
             <slot named="icon">
               <svg
-                class=" h-5 w-5 text-base-400"
+                class="h-5 w-5 text-base-400"
                 viewBox="0 0 20 20"
                 fill="currentColor"
                 aria-hidden="true"

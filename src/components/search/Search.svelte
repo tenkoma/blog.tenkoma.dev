@@ -25,7 +25,6 @@
   </svg>
 </button>
 
-
 <noscript>
   <style>
     .search-button {
