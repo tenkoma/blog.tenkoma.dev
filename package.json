@@ -67,7 +67,8 @@
     "http-cache-semantics": "4.3.0",
     "micromark-extension-math": {
       "katex": "^0.19.1"
-    }
+    },
+    "ws": "^8.23.4"
   },
   "lint-staged": {
     "*.{js,ts,mjs,mdx,css,svelte}": "oxfmt --write",
